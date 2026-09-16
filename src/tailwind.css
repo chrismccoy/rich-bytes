@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+
+@layer base {
+	::selection {
+		background: theme('colors.vermillon');
+		color: #ffffff;
+	}
+
+	body {
+		background-color: theme('colors.paper');
+		color: theme('colors.ink');
+		font-family: theme('fontFamily.mono');
+		-webkit-font-smoothing: antialiased;
+	}
+
+	:target,
+	h2[id],
+	h3[id] {
+		scroll-margin-top: theme('spacing.sticky');
+	}
+
+	:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+		outline: 2px solid theme('colors.ink');
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+@layer components {
+	.paper-shadow {
+		box-shadow: theme('boxShadow.paper');
+	}
+
+	.paper-shadow-lg {
+		box-shadow: theme('boxShadow.paper-lg');
+	}
+
+	.paper-shadow-md {
+		box-shadow: theme('boxShadow.paper-md');
+	}
+
+	.rot-1 {
+		transform: rotate(-1.2deg);
+	}
+
+	.rot-2 {
+		transform: rotate(1.1deg);
+	}
+
+	.rot-3 {
+		transform: rotate(-0.7deg);
+	}
+
+	.rot-4 {
+		transform: rotate(0.9deg);
+	}
+
+	.paper-card:hover,
+	.paper-card:focus-within {
+		transform: rotate(0deg);
+	}
+
+	.screen-reader-text {
+		border: 0;
+		clip: rect(1px, 1px, 1px, 1px);
+		clip-path: inset(50%);
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		padding: 0;
+		position: absolute;
+		width: 1px;
+		word-wrap: normal !important;
+	}
+
+	.screen-reader-text:focus {
+		background-color: theme('colors.paper');
+		border-radius: theme('borderRadius.full');
+		box-shadow: theme('boxShadow.paper');
+		clip: auto !important;
+		clip-path: none;
+		color: theme('colors.ink');
+		display: block;
+		font-size: 12px;
+		height: auto;
+		left: 24px;
+		line-height: 1;
+		padding: 16px 24px;
+		text-decoration: none;
+		top: 16px;
+		width: auto;
+		z-index: 100000;
+	}
+
+	.skip-link {
+		position: absolute;
+		left: -9999px;
+	}
+
+	.rich-bytes-mobile-panel {
+		display: none;
+	}
+
+	.rich-bytes-mobile-panel.is-open {
+		display: block;
+	}
+
+	.rich-bytes-card-excerpt > p {
+		margin: 0;
+	}
+
+	.prose :where(h2, h3, h4):not(:where([class~='not-prose'] *)) {
+		font-family: theme('fontFamily.serif');
+		font-weight: 400;
+		letter-spacing: -0.01em;
+	}
+
+	.prose :where(a):not(:where([class~='not-prose'] *)) {
+		color: theme('colors.ink');
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	.prose :where(a):not(:where([class~='not-prose'] *)):hover {
+		color: theme('colors.vermillon');
+	}
+}
+
+@tailwind utilities;
+
+@layer utilities {
+	.is-dragging {
+		cursor: grabbing;
+		user-select: none;
+		transition: none;
+	}
+
+	.has-modal-open {
+		overflow: hidden;
+	}
+}
